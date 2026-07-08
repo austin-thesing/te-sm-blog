@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { post: CollectionEntry<"posts">; readingMins: number; }
+const { post, readingMins } = Astro.props;
+const d = post.data.date;
+const fmt = d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+const iso = d.toISOString().slice(0, 10);
+---
+
+<div class="meta">
+  <div class="meta__row">
+    <span class="meta__k mono">date</span>
+    <time class="meta__v mono" datetime={iso}>{fmt}</time>
+  </div>
+  <div class="meta__row">
+    <span class="meta__k mono">read</span>
+    <span class="meta__v mono">{readingMins} min</span>
+  </div>
+  <div class="meta__row">
+    <span class="meta__k mono">index</span>
+    <span class="meta__v mono">§{post.data.index ?? "—"}</span>
+  </div>
+  <div class="meta__row meta__tags">
+    <span class="meta__k mono">tags</span>
+    <span class="meta__v meta__taglist">
+      {post.data.tags.map((t) => <span class="tag tag--ghost">{t}</span>)}
+    </span>
+  </div>
+</div>
+
+<style>
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1.5rem;
+    border: 1px solid var(--ink);
+    padding: 1rem 1.2rem;
+    background: var(--white);
+  }
+  .meta__row { display: flex; align-items: baseline; gap: 0.7em; min-width: 0; }
+  .meta__k { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); width: 3rem; flex: none; }
+  .meta__v { font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink); }
+  .meta__tags { grid-column: 1 / -1; }
+  .meta__taglist { display: flex; flex-wrap: wrap; gap: 0.4em; }
+  @media (max-width: 540px) { .meta { grid-template-columns: 1fr; } }
+</style>

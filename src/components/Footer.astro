@@ -1,0 +1,86 @@
+---
+const year = new Date().getFullYear();
+const cols = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"];
+---
+
+<footer class="ft">
+  <div class="ft__runner" aria-hidden="true"></div>
+  <div class="shell grid ft__grid">
+    <div class="ft__col ft__col--mark">
+      <span class="ft__logo" aria-hidden="true"></span>
+      <div>
+        <div class="ft__word">TE/SM</div>
+        <div class="ft__sub mono">a blog engineered in white &amp; signal red</div>
+      </div>
+    </div>
+
+    <div class="ft__col">
+      <span class="label">sitemap</span>
+      <ul class="ft__list">
+        <li><a class="link link--solid" href="/">Index <span class="mono">00</span></a></li>
+        <li><a class="link link--solid" href="/posts">Essays <span class="mono">01</span></a></li>
+        <li><a class="link link--solid" href="/about">About <span class="mono">02</span></a></li>
+      </ul>
+    </div>
+
+    <div class="ft__col">
+      <span class="label">signal</span>
+      <ul class="ft__list">
+        <li><a class="link link--solid" href="/posts/the-runners-line/">The runner's line</a></li>
+        <li><a class="link link--solid" href="/posts/numbered-like-a-manual/">Numbered like a manual</a></li>
+        <li><a class="link link--solid" href="/posts/white-is-not-a-background/">White is not a background</a></li>
+      </ul>
+    </div>
+
+    <div class="ft__col ft__col--cols">
+      <span class="label">columns</span>
+      <div class="ft__cols mono" aria-hidden="true">
+        {cols.map((c) => <span>{c}</span>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="shell ft__base">
+    <span class="mono">© {year} TE/SM</span>
+    <span class="ft__bar" aria-hidden="true"></span>
+    <span class="mono">BUILT WITH ASTRO · NO ROUNDED CORNERS</span>
+  </div>
+</footer>
+
+<style>
+  .ft { border-top: 1px solid var(--ink); margin-top: 6rem; background: var(--white); }
+  .ft__runner { height: var(--runner); background: var(--red); }
+  .ft__grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: var(--gutter);
+    padding-block: 3rem 2rem;
+  }
+  .ft__col { display: flex; flex-direction: column; gap: 0.9rem; }
+  .ft__col--mark { flex-direction: row; align-items: flex-start; gap: 0.8rem; }
+  .ft__logo { width: 16px; height: 16px; background: var(--red); margin-top: 0.2rem; }
+  .ft__word { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+  .ft__sub { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); margin-top: 0.3rem; }
+  .ft__list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .ft__list .mono { color: var(--mute); margin-left: 0.4em; font-size: 0.62rem; }
+  .ft__cols { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; font-size: 0.55rem; color: var(--mute-2); }
+  .ft__cols span { border-top: 1px solid var(--line); padding-top: 0.3rem; text-align: center; }
+  .ft__base {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .ft__bar { flex: 1; height: 1px; background: repeating-linear-gradient(to right, var(--line) 0 4px, transparent 4px 8px); }
+  @media (max-width: 820px) {
+    .ft__grid { grid-template-columns: 1fr 1fr; }
+    .ft__col--cols { grid-column: 1 / -1; }
+  }
+  @media (max-width: 540px) {
+    .ft__grid { grid-template-columns: 1fr; }
+  }
+</style>

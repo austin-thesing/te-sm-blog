@@ -1,0 +1,154 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import SectionLabel from "../../components/SectionLabel.astro";
+import PostMeta from "../../components/PostMeta.astro";
+import Knob from "../../components/Knob.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const words = post.body?.split(/\s+/).filter(Boolean).length ?? 0;
+const readingMins = Math.max(1, Math.round(words / 220));
+const progressValue = 0;
+---
+
+<Base title={`${post.data.title} — TE/SM`} description={post.data.summary}>
+  <article class="post shell grid">
+    <!-- progress knob — TE indicator that rotates as you read -->
+    <div class="post__knob" aria-hidden="true" data-progress>
+      <Knob value={progressValue} label="READ" readout="00" accent="red" size={104} ticks={21} />
+    </div>
+
+    <header class="post__head">
+      <SectionLabel code={`§${post.data.index ?? "00"}`} title="ESSAY" rule={false} />
+      {post.data.kicker && <span class="tag tag--red post__kicker">{post.data.kicker}</span>}
+      <h1 class="post__title">{post.data.title}</h1>
+      <p class="post__sum lead">{post.data.summary}</p>
+      <div class="post__runner" aria-hidden="true"></div>
+    </header>
+
+    <div class="post__meta">
+      <PostMeta post={post} readingMins={readingMins} />
+    </div>
+
+    <div class="post__body">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="post__back">
+      <a class="link link--solid" href="/posts">← back to index <span class="mono">§01</span></a>
+      <a class="link link--solid" href="/">home <span class="mono">§00</span></a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .post {
+    grid-template-rows: auto auto auto auto;
+    row-gap: 2rem;
+    padding-block: 3rem 1rem;
+    position: relative;
+  }
+  .post__knob {
+    position: fixed;
+    top: 84px;
+    right: clamp(1rem, 2vw, 2rem);
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.92;
+  }
+  .post__head { grid-column: 1 / span 9; padding-top: 1rem; }
+  .post__kicker { margin-top: 1.2rem; }
+  .post__title {
+    font-size: var(--step-4);
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    margin-top: 1rem;
+    max-width: 18ch;
+  }
+  .post__sum { margin-top: 1.4rem; color: var(--mute); max-width: 50ch; }
+  .post__runner {
+    height: var(--runner);
+    background: var(--red);
+    margin-top: 1.8rem;
+    width: 100%;
+    transform-origin: left;
+    animation: run 1s var(--ease) 0.2s both;
+  }
+  .post__meta { grid-column: 1 / span 4; align-self: start; }
+  .post__body { grid-column: 1 / span 8; margin-top: 1.5rem; }
+  .post__back {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 2.5rem;
+    margin-top: 4rem;
+    border-top: 1px solid var(--ink);
+  }
+  .post__back .mono { color: var(--mute); font-size: 0.62rem; margin-left: 0.4em; }
+
+  @keyframes run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (max-width: 980px) {
+    .post__head { grid-column: 1 / -1; padding-right: 6rem; }
+    .post__meta { grid-column: 1 / -1; }
+    .post__body { grid-column: 1 / -1; }
+    .post__knob { top: 72px; transform: scale(0.78); transform-origin: top right; }
+  }
+  @media (max-width: 540px) {
+    .post__knob { display: none; }
+    .post__head { padding-right: 0; }
+  }
+</style>
+
+<script>
+  // drive the reading-progress knob from scroll position
+  const root = document.querySelector(".post");
+  const knob = document.querySelector("[data-progress]");
+  if (root && knob) {
+    const svg = knob.querySelector("svg");
+    const valSpan = knob.querySelector(".knob__val");
+    const valArc = svg ? svg.querySelector("path:nth-of-type(2)") : null;
+    const pointer = svg ? svg.querySelector(".knob__pointer") : null;
+    const tip = svg ? svg.querySelector(".knob__tip") : null;
+    const START = -135, SWEEP = 270;
+    const rad = (d: number) => (d * Math.PI) / 180;
+    const arcPath = (cx: number, cy: number, r: number, a0: number, a1: number) => {
+      const p = (a: number) => [cx + r * Math.cos(rad(a)), cy + r * Math.sin(rad(a))];
+      const [x0, y0] = p(a0);
+      const [x1, y1] = p(a1);
+      const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+      const sweep = a1 > a0 ? 1 : 0;
+      return `M ${x0} ${y0} A ${r} ${r} 0 ${large} ${sweep} ${x1} ${y1}`;
+    };
+    const tick = () => {
+      const el = root.getBoundingClientRect();
+      const total = el.height - innerHeight;
+      const scrolled = Math.max(0, Math.min(total, -el.top));
+      const v = total > 0 ? scrolled / total : 0;
+      const angle = START + v * SWEEP;
+      if (valArc) valArc.setAttribute("d", arcPath(50, 50, 45, START, angle));
+      const ix = 50 + 30 * Math.cos(rad(angle));
+      const iy = 50 + 30 * Math.sin(rad(angle));
+      const dx = 50 + 34 * Math.cos(rad(angle));
+      const dy = 50 + 34 * Math.sin(rad(angle));
+      if (pointer) { pointer.setAttribute("x2", String(ix)); pointer.setAttribute("y2", String(iy)); }
+      if (tip) { tip.setAttribute("cx", String(dx)); tip.setAttribute("cy", String(dy)); }
+      if (valSpan) valSpan.textContent = String(Math.round(v * 100)).padStart(2, "0");
+    };
+    addEventListener("scroll", tick, { passive: true });
+    addEventListener("resize", tick);
+    tick();
+  }
+</script>

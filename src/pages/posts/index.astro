@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import SectionLabel from "../../components/SectionLabel.astro";
+import PostIndex from "../../components/PostIndex.astro";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<Base title="Essays — TE/SM" description="All essays, indexed like a manual.">
+  <section class="pg shell grid">
+    <div class="pg__head">
+      <SectionLabel code="§01" title="ESSAYS" rule={false} />
+      <h1 class="pg__title">All essays,<br /><span class="pg__red">numbered.</span></h1>
+      <p class="pg__lead lead">
+        Every entry is indexed like a section in a manual. Read them in order, or
+        jump to a number. The index does not care which you choose.
+      </p>
+      <div class="pg__runner" aria-hidden="true"></div>
+    </div>
+
+    <div class="pg__index">
+      <PostIndex posts={posts} code="01" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pg { grid-template-rows: auto auto; row-gap: 2.5rem; padding-block: 3rem 1rem; }
+  .pg__head { grid-column: 1 / span 8; padding-top: 1rem; }
+  .pg__title { font-size: var(--step-4); letter-spacing: -0.035em; line-height: 0.92; margin-top: 1.2rem; }
+  .pg__red { color: var(--red); }
+  .pg__lead { margin-top: 1.4rem; color: var(--mute); max-width: 48ch; }
+  .pg__runner { height: var(--runner); background: var(--red); margin-top: 1.8rem; width: 100%; transform-origin: left; animation: run 1s var(--ease) 0.2s both; }
+  .pg__index { grid-column: 1 / -1; }
+  @keyframes run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (max-width: 820px) { .pg__head { grid-column: 1 / -1; } }
+</style>

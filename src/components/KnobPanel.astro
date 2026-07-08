@@ -1,0 +1,90 @@
+---
+import Knob from "./Knob.astro";
+
+interface Props {
+  /** knobs: array of {label, value, readout?, accent?} */
+  knobs?: Array<{ label: string; value: number; readout?: string; accent?: "red" | "orange" | "ink" }>;
+  title?: string;
+  code?: string;
+}
+const {
+  code = "CTL",
+  title = "control panel",
+  knobs = [
+    { label: "signal", value: 0.78, readout: "78", accent: "red" },
+    { label: "tempo", value: 0.5, readout: "120", accent: "ink" },
+    { label: "power", value: 1, readout: "ON", accent: "orange" },
+    { label: "grid", value: 0.33, readout: "12", accent: "ink" },
+  ],
+} = Astro.props;
+---
+
+<aside class="panel ticks" aria-label={title}>
+  <header class="panel__head">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="label label--ink">{code}</span>
+    <span class="panel__title mono">{title}</span>
+  </header>
+  <div class="panel__row">
+    {knobs.map((k) => (
+      <Knob
+        label={k.label}
+        value={k.value}
+        readout={k.readout}
+        accent={k.accent ?? "ink"}
+        size={88}
+      />
+    ))}
+  </div>
+  <footer class="panel__foot mono">
+    <span>REV 1.0</span>
+    <span class="panel__bar" aria-hidden="true"></span>
+    <span>TE/SM</span>
+  </footer>
+</aside>
+
+<style>
+  .panel {
+    border: 1px solid var(--ink);
+    background: var(--white);
+    padding: 1.1rem 1.1rem 0.9rem;
+    position: relative;
+  }
+  .panel__head {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .panel__title {
+    margin-left: auto;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .panel__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 0.8rem 0.4rem;
+    justify-items: center;
+    padding-block: 1.2rem 0.6rem;
+  }
+  .panel__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mute);
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  .panel__bar {
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(to right, var(--line) 0 4px, transparent 4px 8px);
+  }
+</style>

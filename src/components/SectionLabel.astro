@@ -1,0 +1,48 @@
+---
+interface Props {
+  code?: string;
+  title: string;
+  rule?: boolean;
+}
+const { code, title, rule = true } = Astro.props;
+---
+
+<div class="sec">
+  <div class="sec__label">
+    {code && <span class="sec__code mono">{code}</span>}
+    <span class="sec__title mono">{title}</span>
+    <span class="sec__line" aria-hidden="true"></span>
+  </div>
+  {rule && <hr class="sec__rule" />}
+</div>
+
+<style>
+  .sec { margin-block: 0; }
+  .sec__label {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+  }
+  .sec__code {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+  }
+  .sec__title {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .sec__line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .sec__rule {
+    border-top: 1px solid var(--ink);
+    margin-top: 0.6rem;
+  }
+</style>
