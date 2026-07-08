@@ -1,0 +1,152 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  index?: number;
+  featured?: boolean;
+}
+
+const { post, index = 0, featured = false } = Astro.props;
+const { title, description, pubDate, tags, heroLabel } = post.data;
+const date = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: '2-digit',
+});
+const unit = `U-${String(index + 1).padStart(2, '0')}`;
+const accents = ['module-orange', 'module-cyan', 'module-yellow', 'module-lime', 'module-red'];
+const accent = accents[index % accents.length];
+---
+
+<article class:list={['post-card', 'module', 'reveal', { featured }]} data-unit={unit}>
+  <a href={`/blog/${post.id}/`} class="card-link">
+    <div class:list={['card-signal', accent]} aria-hidden="true">
+      <span class="signal-code">{heroLabel ?? tags[0] ?? 'NOTE'}</span>
+      <span class="signal-arrow">↗</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <time datetime={pubDate.toISOString()}>{date}</time>
+        <span class="sep" aria-hidden="true">//</span>
+        <span>{tags.slice(0, 2).join(' · ') || 'FIELD'}</span>
+      </div>
+      <h3 class="card-title">{title}</h3>
+      <p class="card-desc ink-muted">{description}</p>
+      <span class="card-cta unit-id">
+        Open module
+        <span aria-hidden="true">→</span>
+      </span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .post-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .card-link {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-decoration: none;
+    color: inherit;
+    min-height: 100%;
+  }
+
+  .card-link:hover {
+    color: inherit;
+  }
+
+  .card-signal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    min-height: 3.25rem;
+  }
+
+  .signal-code {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .signal-arrow {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .post-card:hover .signal-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.25rem 1.15rem 1.35rem;
+    flex: 1;
+    background: var(--bg-panel);
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .sep {
+    color: var(--red);
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .featured .card-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  }
+
+  .card-desc {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    color: var(--red);
+  }
+
+  .post-card:hover .card-cta {
+    color: var(--ink);
+  }
+</style>

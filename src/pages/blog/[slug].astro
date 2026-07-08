@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, tags, heroLabel } = post.data;
+
+const date = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const updated = updatedDate?.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const all = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const idx = all.findIndex((p) => p.id === post.id);
+const prev = all[idx + 1];
+const next = all[idx - 1];
+---
+
+<BaseLayout title={title} description={description}>
+  <SiteHeader active="blog" />
+
+  <main>
+    <article>
+      <header class="post-hero">
+        <div class="post-hero-meta">
+          <p class="eyebrow">{heroLabel ?? 'Field note'}</p>
+          <p class="unit-id ink-faint">
+            UNIT {String(idx + 1).padStart(2, '0')} / {String(all.length).padStart(2, '0')}
+          </p>
+        </div>
+
+        <div class="post-hero-body">
+          <div class="post-meta">
+            <time datetime={pubDate.toISOString()}>{date}</time>
+            {updated && (
+              <>
+                <span class="sep" aria-hidden="true">//</span>
+                <span>Updated {updated}</span>
+              </>
+            )}
+          </div>
+          <h1>{title}</h1>
+          <p class="post-desc ink-muted">{description}</p>
+          {
+            tags.length > 0 && (
+              <ul class="tag-row">
+                {tags.map((tag) => (
+                  <li>
+                    <span class="tag">{tag}</span>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+
+        <div class="post-signal" aria-hidden="true">
+          <div class="signal-bar orange"></div>
+          <div class="signal-bar cyan"></div>
+          <div class="signal-bar yellow"></div>
+          <div class="signal-bar red"></div>
+        </div>
+      </header>
+
+      <div class="post-body">
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="Adjacent posts">
+      <div class="post-nav-grid">
+        {
+          prev ? (
+            <a href={`/blog/${prev.id}/`} class="post-nav-card prev">
+              <span class="unit-id ink-faint">Previous</span>
+              <span class="post-nav-title">{prev.data.title}</span>
+              <span class="unit-id red">← Back</span>
+            </a>
+          ) : (
+            <div class="post-nav-card empty"></div>
+          )
+        }
+        {
+          next ? (
+            <a href={`/blog/${next.id}/`} class="post-nav-card next">
+              <span class="unit-id ink-faint">Next</span>
+              <span class="post-nav-title">{next.data.title}</span>
+              <span class="unit-id red">Forward →</span>
+            </a>
+          ) : (
+            <div class="post-nav-card empty"></div>
+          )
+        }
+      </div>
+    </nav>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .post-hero {
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-elevated);
+  }
+
+  .post-hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .post-hero-body {
+    padding: 2.25rem 1.25rem 1.75rem;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1.25rem;
+  }
+
+  .sep {
+    color: var(--red);
+  }
+
+  .post-hero h1 {
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    max-width: 14ch;
+  }
+
+  .post-desc {
+    margin-top: 1.25rem;
+    font-size: 1.15rem;
+    max-width: 42ch;
+  }
+
+  .tag-row {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.5rem;
+  }
+
+  .post-signal {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 0.7fr;
+    height: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .signal-bar.orange { background: var(--orange); }
+  .signal-bar.cyan { background: var(--cyan); }
+  .signal-bar.yellow { background: var(--yellow); }
+  .signal-bar.red { background: var(--red); }
+
+  .post-body {
+    padding: 2.5rem 1.25rem 3.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .post-nav {
+    border-top: 1px solid var(--rule);
+  }
+
+  .post-nav-grid {
+    display: grid;
+  }
+
+  .post-nav-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.5rem 1.25rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-panel);
+    transition: background var(--duration) var(--ease);
+    min-height: 8rem;
+  }
+
+  .post-nav-card:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .post-nav-card:hover .ink-faint {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .post-nav-card:hover .red {
+    color: var(--yellow);
+  }
+
+  .post-nav-card.empty {
+    display: none;
+  }
+
+  .post-nav-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    flex: 1;
+  }
+
+  .next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  @media (min-width: 768px) {
+    .post-hero-body {
+      padding: 3rem 1.5rem 2.25rem;
+    }
+
+    .post-body {
+      padding: 3.5rem 1.5rem 4.5rem;
+    }
+
+    .post-nav-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .post-nav-card {
+      border-bottom: 0;
+    }
+
+    .post-nav-card.prev {
+      border-right: 1px solid var(--rule);
+    }
+
+    .post-nav-card.empty {
+      display: block;
+      background: var(--bg);
+    }
+
+    .next {
+      margin-left: auto;
+    }
+  }
+</style>

@@ -1,0 +1,187 @@
+---
+interface Props {
+  active?: 'home' | 'blog' | 'about';
+}
+
+const { active = 'home' } = Astro.props;
+
+const links = [
+  { href: '/', label: 'Index', id: 'home' as const },
+  { href: '/blog', label: 'Field Notes', id: 'blog' as const },
+  { href: '/about', label: 'Unit Spec', id: 'about' as const },
+];
+---
+
+<header class="site-header">
+  <div class="brand-row">
+    <a href="/" class="brand" aria-label="EDGE UNIT home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">EDGE UNIT</span>
+        <span class="brand-sub unit-id">REV 01 · TE × SWISS × ME</span>
+      </span>
+    </a>
+    <div class="status-block unit-id" aria-hidden="true">
+      <span class="status-dot"></span>
+      SYS ONLINE
+    </div>
+  </div>
+
+  <nav class="site-nav" aria-label="Primary">
+    <ul>
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={[{ active: active === link.id }]}
+              aria-current={active === link.id ? 'page' : undefined}
+            >
+              <span class="nav-idx" aria-hidden="true">
+                {String(links.indexOf(link) + 1).padStart(2, '0')}
+              </span>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-elevated);
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+    min-width: 0;
+  }
+
+  .brand:hover {
+    color: inherit;
+  }
+
+  .brand-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    background: var(--red);
+    position: relative;
+  }
+
+  .brand-mark::after {
+    content: '';
+    position: absolute;
+    inset: 0.35rem;
+    border: 2px solid #fff;
+    clip-path: polygon(0 0, 100% 0, 100% 55%, 55% 55%, 55% 100%, 0 100%);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .brand-sub {
+    color: var(--ink-faint);
+  }
+
+  .status-block {
+    display: none;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--lime);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--lime) 35%, transparent);
+  }
+
+  .site-nav ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+    border-right: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition:
+      background var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+  }
+
+  .site-nav li:last-child a {
+    border-right: 0;
+  }
+
+  .site-nav a:hover,
+  .site-nav a.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .nav-idx {
+    color: var(--red);
+  }
+
+  .site-nav a:hover .nav-idx,
+  .site-nav a.active .nav-idx {
+    color: var(--yellow);
+  }
+
+  @media (min-width: 768px) {
+    .status-block {
+      display: inline-flex;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+    }
+
+    .site-nav a {
+      padding: 1rem 1.25rem;
+    }
+  }
+</style>

@@ -1,43 +1,54 @@
-# Astro Starter Kit: Minimal
+# EDGE UNIT
 
-```sh
-npm create astro@latest -- --template minimal
+Blog theme for **Astro** — Teenage Engineering modules × Swiss grid × Mirror's Edge trajectory red.
+
+## Stack
+
+- Astro 7
+- Content Collections (Markdown)
+- Zero UI framework — pure CSS design system
+
+## Commands
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Content
 
-## 🚀 Project Structure
+Add posts in `src/content/blog/*.md`:
 
-Inside of your Astro project, you'll see the following folders and files:
+```md
+---
+title: "Your title"
+description: "One-line summary"
+pubDate: 2026-07-08
+heroLabel: "LABEL"
+tags: ["design"]
+featured: false
+---
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+Body in Markdown.
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Design DNA
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Reference | Manifestation |
+|-----------|---------------|
+| Teenage Engineering | Color modules, unit IDs, silk-screen mono labels |
+| Swiss Design | Hard rules, extreme type scale, 48px grid substrate |
+| Mirror's Edge | White substrate, single red path, hazard stripes |
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Structure
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```
+src/
+  components/   SiteHeader, SiteFooter, PostCard
+  content/blog/ Markdown posts
+  layouts/      BaseLayout
+  pages/        index, blog, about, 404, rss
+  styles/       global.css design tokens
+```

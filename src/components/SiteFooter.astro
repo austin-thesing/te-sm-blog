@@ -1,0 +1,122 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-stripe" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <p class="eyebrow">Unit / Out</p>
+      <p class="footer-title">EDGE UNIT</p>
+      <p class="ink-muted footer-desc">
+        Modular notes on systems, hardware, and free-running ideas.
+      </p>
+    </div>
+
+    <div class="footer-meta">
+      <dl>
+        <div>
+          <dt class="unit-id ink-faint">Build</dt>
+          <dd class="unit-id">ASTRO · STATIC</dd>
+        </div>
+        <div>
+          <dt class="unit-id ink-faint">Palette</dt>
+          <dd class="unit-id">ME RED · TE MODULES</dd>
+        </div>
+        <div>
+          <dt class="unit-id ink-faint">Grid</dt>
+          <dd class="unit-id">SWISS 48PX</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="footer-links">
+      <a href="/blog" class="btn">
+        Field Notes
+        <span class="glyph" aria-hidden="true">→</span>
+      </a>
+      <a href="/rss.xml" class="btn">
+        RSS
+        <span class="glyph" aria-hidden="true">≡</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <span class="unit-id ink-faint">© {year} EDGE UNIT</span>
+    <span class="unit-id ink-faint">NO TRACKING · NO COOKIES</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--rule);
+    background: var(--bg-elevated);
+  }
+
+  .footer-stripe {
+    height: 10px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--red),
+      var(--red) 8px,
+      var(--ink) 8px,
+      var(--ink) 16px
+    );
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 1.75rem;
+    padding: 2rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .footer-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 6vw, 3rem);
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    line-height: 0.95;
+    margin-top: 0.65rem;
+  }
+
+  .footer-desc {
+    margin-top: 0.75rem;
+    max-width: 28ch;
+  }
+
+  .footer-meta dl {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .footer-meta dd {
+    margin-top: 0.25rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: start;
+  }
+
+  .footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+      padding: 2.5rem 1.5rem;
+      gap: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout
+  title="Field Notes"
+  description="Archive of EDGE UNIT field notes — modular essays and system sketches."
+>
+  <SiteHeader active="blog" />
+
+  <main>
+    <header class="page-hero">
+      <div class="page-hero-meta">
+        <p class="eyebrow">Index / Blog</p>
+        <p class="unit-id ink-faint">{posts.length.toString().padStart(2, '0')} UNITS</p>
+      </div>
+      <div class="page-hero-body">
+        <h1>Field Notes</h1>
+        <p class="page-lede ink-muted">
+          Every post is a module. Snap them into sequence or jump the line.
+        </p>
+      </div>
+      <hr class="rule-stripe" />
+    </header>
+
+    <section class="archive" aria-label="All posts">
+      <div class="card-grid">
+        {posts.map((post, i) => <PostCard post={post} index={i} />)}
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-elevated);
+  }
+
+  .page-hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .page-hero-body {
+    padding: 2.25rem 1.25rem 2rem;
+  }
+
+  .page-lede {
+    margin-top: 1rem;
+    max-width: 36ch;
+    font-size: 1.1rem;
+  }
+
+  .archive {
+    padding-bottom: 3rem;
+  }
+
+  .card-grid {
+    display: grid;
+  }
+
+  .card-grid :global(.post-card) {
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+  }
+
+  .card-grid :global(.post-card + .post-card) {
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (min-width: 900px) {
+    .page-hero-body {
+      padding: 3rem 1.5rem 2.5rem;
+    }
+
+    .card-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .card-grid :global(.post-card) {
+      border-right: 1px solid var(--rule);
+    }
+
+    .card-grid :global(.post-card:nth-child(2n)) {
+      border-right: 0;
+    }
+
+    .card-grid :global(.post-card:nth-child(n + 3)) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+</style>

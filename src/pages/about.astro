@@ -1,161 +1,279 @@
 ---
-import Base from "../layouts/Base.astro";
-import SectionLabel from "../components/SectionLabel.astro";
-import KnobPanel from "../components/KnobPanel.astro";
-import Knob from "../components/Knob.astro";
-
-const influences = [
-  { code: "A", name: "Teenage Engineering", note: "numbered labels, monospaced readouts, knobs as screws, playful-functional manuals.", accent: "orange" },
-  { code: "B", name: "Swiss Design", note: "twelve-column grid, neo-grotesque hierarchy, asymmetry inside the rule, red and black on white.", accent: "red" },
-  { code: "C", name: "Mirror's Edge", note: "a city of pure white cut by a single signal red. direction, not decoration.", accent: "red" },
-];
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 ---
 
-<Base title="About — TE/SM" description="The three languages behind the theme.">
-  <section class="ab shell grid">
-    <div class="ab__head">
-      <SectionLabel code="§02" title="ABOUT" rule={false} />
-      <h1 class="ab__title">Three languages,<br /><span class="ab__red">one page.</span></h1>
-      <p class="ab__lead lead">
-        TE/SM is a blog theme built from three design languages that do not, on
-        paper, belong together — and that turn out to agree on almost everything:
-        white is a material, the grid is a promise, and one accent is enough.
-      </p>
-      <div class="ab__runner" aria-hidden="true"></div>
-    </div>
+<BaseLayout
+  title="Unit Spec"
+  description="Design specification for EDGE UNIT — TE modules, Swiss grid, Mirror's Edge trajectory."
+>
+  <SiteHeader active="about" />
 
-    <div class="ab__panel">
-      <KnobPanel
-        code="CTL · 02"
-        title="system readout"
-        knobs={[
-          { label: "white", value: 1, readout: "100", accent: "ink" },
-          { label: "red", value: 0.08, readout: "08", accent: "red" },
-          { label: "grid", value: 0.33, readout: "12", accent: "ink" },
-          { label: "corners", value: 0, readout: "00", accent: "ink" },
-        ]}
-      />
-    </div>
+  <main>
+    <header class="page-hero">
+      <div class="page-hero-meta">
+        <p class="eyebrow">Unit / Spec</p>
+        <p class="unit-id ink-faint">DOC REV 01</p>
+      </div>
+      <div class="page-hero-body">
+        <h1>Specification</h1>
+        <p class="page-lede ink-muted">
+          Three references, one machine. Built for clarity at speed.
+        </p>
+      </div>
+      <hr class="rule-thick" />
+    </header>
 
-    <div class="ab__influences">
-      <SectionLabel code="§02.1" title="INFLUENCES" />
-      <ul class="ab__list">
-        {influences.map((it) => (
-          <li class="ab__item">
-            <span class="ab__code mono">{it.code}</span>
-            <div class="ab__body">
-              <h2 class="ab__name">{it.name}</h2>
-              <p class="ab__note">{it.note}</p>
-            </div>
-            <span class={`ab__accent ab__accent--${it.accent}`} aria-hidden="true"></span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <section class="spec-grid">
+      <article class="spec-card module" data-unit="REF-A">
+        <div class="spec-swatch module-orange"></div>
+        <div class="spec-body">
+          <p class="unit-id red">01 · Teenage Engineering</p>
+          <h2>Modular hardware</h2>
+          <p class="ink-muted">
+            Color-blocked modules, pocket-scale interfaces, and labels that read
+            like instrument silk-screens. UI as a rack of snap-in units.
+          </p>
+        </div>
+      </article>
 
-    <div class="ab__rules">
-      <SectionLabel code="§02.2" title="RULES" />
-      <div class="ab__rulegrid">
-        <div class="ab__rule">
-          <Knob value={1} label="WHITE" readout="100" accent="ink" size={72} ticks={11} />
-          <p>The canvas is a material, not an absence. Every square is paid for.</p>
+      <article class="spec-card module" data-unit="REF-B">
+        <div class="spec-swatch module-ink"></div>
+        <div class="spec-body">
+          <p class="unit-id red">02 · Swiss Design</p>
+          <h2>Grid as law</h2>
+          <p class="ink-muted">
+            Neo-grotesk scale, asymmetric columns, visible rules. No soft corners.
+            Information architecture before ornament.
+          </p>
         </div>
-        <div class="ab__rule">
-          <Knob value={0.08} label="RED" readout="08" accent="red" size={72} ticks={11} />
-          <p>One accent, doing all the work. The moment there are two, there are none.</p>
+      </article>
+
+      <article class="spec-card module" data-unit="REF-C">
+        <div class="spec-swatch module-red"></div>
+        <div class="spec-body">
+          <p class="unit-id red">03 · Mirror's Edge</p>
+          <h2>Trajectory red</h2>
+          <p class="ink-muted">
+            White city, black ink, one red path. Motion cues, hazard stripes, and
+            free-running energy across every surface.
+          </p>
         </div>
-        <div class="ab__rule">
-          <Knob value={0.33} label="GRID" readout="12" accent="ink" size={72} ticks={11} />
-          <p>Twelve columns. Break them on purpose, never by accident.</p>
+      </article>
+    </section>
+
+    <section class="tokens">
+      <div class="tokens-head">
+        <p class="eyebrow">System tokens</p>
+        <h2>Palette & type</h2>
+      </div>
+
+      <div class="token-panels">
+        <div class="token-panel module" data-unit="COLOR">
+          <div class="swatch-row">
+            <div class="swatch" style="background:#f2f0eb;border:1px solid #0a0a0a"><span>BG</span></div>
+            <div class="swatch" style="background:#0a0a0a;color:#fff"><span>INK</span></div>
+            <div class="swatch" style="background:#e10600;color:#fff"><span>RED</span></div>
+            <div class="swatch" style="background:#ff5a1f"><span>ORG</span></div>
+            <div class="swatch" style="background:#f5c518"><span>YLW</span></div>
+            <div class="swatch" style="background:#00c2c7"><span>CYN</span></div>
+          </div>
         </div>
-        <div class="ab__rule">
-          <Knob value={0} label="RADIUS" readout="00" accent="ink" size={72} ticks={11} />
-          <p>No corners that are not ninety degrees. Soft is the enemy of signal.</p>
+
+        <div class="token-panel module" data-unit="TYPE">
+          <p class="type-display">Syne Black</p>
+          <p class="type-body">Space Grotesk for body copy and interface labels.</p>
+          <p class="type-mono unit-id">IBM PLEX MONO · TELEMETRY / META</p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="ab__stack">
-      <SectionLabel code="§02.3" title="STACK" />
-      <ul class="ab__stacklist">
-        <li><span class="mono">01</span> Astro — content collections, zero JS by default</li>
-        <li><span class="mono">02</span> Hand-written CSS — design tokens, no framework</li>
-        <li><span class="mono">03</span> SVG knobs — parametric, no dependencies</li>
-        <li><span class="mono">04</span> Inter Tight · Inter · JetBrains Mono</li>
-      </ul>
-    </div>
-  </section>
-</Base>
+    <section class="cta-band module module-ink" data-unit="NEXT">
+      <p class="unit-id" style="color: rgba(255,255,255,0.5)">Ready</p>
+      <h2>Open the archive</h2>
+      <a href="/blog" class="btn">
+        Field notes
+        <span class="glyph" aria-hidden="true">→</span>
+      </a>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
 
 <style>
-  .ab { grid-template-rows: auto auto auto auto auto; row-gap: 3rem; padding-block: 3rem 1rem; }
-  .ab__head { grid-column: 1 / span 8; padding-top: 1rem; }
-  .ab__title { font-size: var(--step-4); letter-spacing: -0.035em; line-height: 0.92; margin-top: 1.2rem; }
-  .ab__red { color: var(--red); }
-  .ab__lead { margin-top: 1.4rem; color: var(--mute); max-width: 50ch; }
-  .ab__runner { height: var(--runner); background: var(--red); margin-top: 1.8rem; width: 100%; transform-origin: left; animation: run 1s var(--ease) 0.2s both; }
-  .ab__panel { grid-column: 9 / span 4; align-self: start; }
-  .ab__influences, .ab__rules, .ab__stack { grid-column: 1 / -1; display: grid; grid-template-rows: auto auto; row-gap: 1.4rem; }
-
-  .ab__list { border-top: 1px solid var(--ink); }
-  .ab__item {
-    display: grid;
-    grid-template-columns: 3rem 1fr 1.5rem;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.6rem 0;
-    border-bottom: 1px solid var(--line-soft);
-    transition: background var(--dur) var(--ease);
+  .page-hero {
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--rule);
   }
-  .ab__item:hover { background: var(--paper); }
-  .ab__code { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--red); font-weight: 600; }
-  .ab__name { font-size: var(--step-2); letter-spacing: -0.02em; }
-  .ab__note { color: var(--mute); margin-top: 0.3rem; max-width: 60ch; }
-  .ab__accent { width: 12px; height: 12px; background: var(--ink); justify-self: end; }
-  .ab__accent--red { background: var(--red); }
-  .ab__accent--orange { background: var(--orange); }
 
-  .ab__rulegrid {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-  .ab__rule {
-    background: var(--white);
-    padding: 1.6rem 1.4rem;
+  .page-hero-meta {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
   }
-  .ab__rule p { font-size: var(--step--1); color: var(--mute); line-height: 1.5; max-width: 30ch; }
 
-  .ab__stacklist { border-top: 1px solid var(--ink); }
-  .ab__stacklist li {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--line-soft);
+  .page-hero-body {
+    padding: 2.25rem 1.25rem 2rem;
+  }
+
+  .page-lede {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    max-width: 36ch;
+  }
+
+  .spec-grid {
+    display: grid;
+  }
+
+  .spec-card {
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    display: grid;
+  }
+
+  .spec-card + .spec-card {
+    border-top: 1px solid var(--rule);
+  }
+
+  .spec-swatch {
+    min-height: 4.5rem;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .spec-body {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .spec-body h2 {
+    margin: 0.65rem 0 0.85rem;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .tokens {
+    border-top: 1px solid var(--rule);
+    padding-bottom: 2rem;
+  }
+
+  .tokens-head {
+    padding: 2rem 1.25rem 1.25rem;
+  }
+
+  .tokens-head h2 {
+    margin-top: 0.5rem;
+  }
+
+  .token-panels {
+    display: grid;
+    border-top: 1px solid var(--rule);
+  }
+
+  .token-panel {
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    padding: 1.25rem;
+  }
+
+  .token-panel + .token-panel {
+    border-top: 1px solid var(--rule);
+  }
+
+  .swatch-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .swatch {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: end start;
+    padding: 0.5rem;
+  }
+
+  .swatch span {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+  }
+
+  .type-display {
     font-family: var(--font-display);
-    font-size: var(--step-1);
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    line-height: 0.9;
   }
-  .ab__stacklist .mono { color: var(--red); font-size: 0.7rem; font-weight: 600; width: 2rem; flex: none; }
 
-  @keyframes run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-  @media (max-width: 980px) {
-    .ab__head { grid-column: 1 / -1; }
-    .ab__panel { grid-column: 1 / -1; }
-    .ab__rulegrid { grid-template-columns: repeat(2, 1fr); }
+  .type-body {
+    margin: 1rem 0 1.25rem;
+    max-width: 30ch;
+    color: var(--ink-muted);
   }
-  @media (max-width: 540px) {
-    .ab__rulegrid { grid-template-columns: 1fr; }
-    .ab__item { grid-template-columns: 2rem 1fr; }
-    .ab__accent { display: none; }
+
+  .cta-band {
+    border-left: 0;
+    border-right: 0;
+    padding: 2.5rem 1.25rem;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .cta-band h2 {
+    color: #fff;
+  }
+
+  .cta-band .btn {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .cta-band .btn:hover {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+
+  @media (min-width: 900px) {
+    .spec-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .spec-card {
+      border-top: 0 !important;
+      border-right: 1px solid var(--rule);
+    }
+
+    .spec-card:last-child {
+      border-right: 0;
+    }
+
+    .token-panels {
+      grid-template-columns: 1.1fr 1fr;
+    }
+
+    .token-panel + .token-panel {
+      border-top: 0;
+      border-left: 1px solid var(--rule);
+    }
+
+    .swatch-row {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .page-hero-body,
+    .tokens-head,
+    .cta-band {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
   }
 </style>
